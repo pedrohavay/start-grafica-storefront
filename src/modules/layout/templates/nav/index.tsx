@@ -9,6 +9,7 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import CartButton from "@modules/layout/components/cart-button"
 import SideMenu from "@modules/layout/components/side-menu"
 import { MagnifyingGlass, User } from "@medusajs/icons"
+import Image from "next/image"
 
 export default async function Nav() {
   const [regions, locales, currentLocale, categoriesRaw] = await Promise.all([
@@ -72,10 +73,18 @@ export default async function Nav() {
             </div>
             <LocalizedClientLink
               href="/"
-              className="text-xl font-bold tracking-tight text-ui-fg-base"
+              className="flex items-center"
               data-testid="nav-store-link"
+              aria-label="Start Gráfica"
             >
-              Start Gráfica
+              <Image
+                src="/logo.png"
+                alt="Start Gráfica"
+                width={640}
+                height={160}
+                priority
+                className="h-9 small:h-10 w-auto"
+              />
             </LocalizedClientLink>
           </div>
 

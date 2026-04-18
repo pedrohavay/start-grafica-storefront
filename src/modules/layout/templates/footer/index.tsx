@@ -1,5 +1,6 @@
 import { listCategories } from "@lib/data/categories"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import Image from "next/image"
 
 export default async function Footer() {
   const productCategories = await listCategories().catch(() => [])
@@ -15,9 +16,16 @@ export default async function Footer() {
           <div className="col-span-2 small:col-span-1">
             <LocalizedClientLink
               href="/"
-              className="text-lg font-bold text-ui-fg-base"
+              className="inline-flex items-center"
+              aria-label="Start Gráfica"
             >
-              Start Gráfica
+              <Image
+                src="/logo.png"
+                alt="Start Gráfica"
+                width={640}
+                height={160}
+                className="h-10 w-auto"
+              />
             </LocalizedClientLink>
             <p className="mt-3 text-sm text-ui-fg-subtle max-w-xs">
               Impressão sob medida para seu negócio, com entrega em todo o
