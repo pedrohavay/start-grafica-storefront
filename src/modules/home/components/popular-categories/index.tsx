@@ -6,10 +6,9 @@ type CategoryWithMeta = {
   id: string
   name: string
   handle: string
+  products?: unknown[] | null
   metadata?: {
     image_url?: string | null
-    featured?: boolean
-    display_order?: number | null
   } | null
 }
 
@@ -23,19 +22,16 @@ export default async function PopularCategories() {
     return null
   }
 
-  const featured = (categories as unknown as CategoryWithMeta[]).filter(
-    (c) => c.metadata?.featured
+  const ranked = [...(categories as unknown as CategoryWithMeta[])].sort(
+    (a, b) => {
+      const ac = a.products?.length ?? 0
+      const bc = b.products?.length ?? 0
+      if (bc !== ac) return bc - ac
+      return a.name.localeCompare(b.name)
+    }
   )
-  const pool = featured.length > 0 ? featured : (categories as any)
 
-  const sorted = [...pool].sort((a: CategoryWithMeta, b: CategoryWithMeta) => {
-    const ao = a.metadata?.display_order ?? Number.MAX_SAFE_INTEGER
-    const bo = b.metadata?.display_order ?? Number.MAX_SAFE_INTEGER
-    if (ao !== bo) return ao - bo
-    return a.name.localeCompare(b.name)
-  })
-
-  const topCategories = sorted.slice(0, 11)
+  const topCategories = ranked.slice(0, 11)
 
   return (
     <section className="content-container py-10 small:py-14">
@@ -45,7 +41,7 @@ export default async function PopularCategories() {
         </h2>
       </div>
       <ul className="grid grid-cols-3 small:grid-cols-6 gap-x-4 gap-y-6 xl:grid-cols-6">
-        {topCategories.map((cat: CategoryWithMeta) => (
+        {topCategories.map((cat) => (
           <li key={cat.id}>
             <LocalizedClientLink
               href={`/categories/${cat.handle}`}
