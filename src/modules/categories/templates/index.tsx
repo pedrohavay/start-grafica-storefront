@@ -80,7 +80,7 @@ export default function CategoryTemplate({
             <li key={c.id}>
               <LocalizedClientLink
                 href={`/categories/${c.handle}`}
-                className="inline-flex items-center h-9 px-4 rounded-full border border-ui-border-base text-sm text-ui-fg-subtle hover:text-ui-fg-base hover:border-ui-border-strong"
+                className="inline-flex items-center h-9 px-4 rounded-full border border-ui-border-base text-sm text-ui-fg-subtle hover:text-brand-magenta hover:border-brand-magenta"
               >
                 {c.name}
               </LocalizedClientLink>

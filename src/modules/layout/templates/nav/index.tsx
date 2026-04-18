@@ -99,12 +99,12 @@ export default async function Nav() {
                 type="search"
                 name="q"
                 placeholder="O que você procura?"
-                className="w-full h-10 pl-4 pr-10 rounded-full border border-ui-border-base text-sm bg-ui-bg-subtle focus:bg-white focus:outline-none focus:ring-2 focus:ring-ui-border-interactive"
+                className="w-full h-10 pl-4 pr-10 rounded-full border border-ui-border-base text-sm bg-ui-bg-subtle focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-magenta"
               />
               <button
                 type="submit"
                 aria-label="Buscar"
-                className="absolute inset-y-0 right-0 flex items-center justify-center w-10 text-ui-fg-subtle hover:text-ui-fg-base"
+                className="absolute inset-y-0 right-0 flex items-center justify-center w-10 text-ui-fg-subtle hover:text-brand-magenta"
               >
                 <MagnifyingGlass />
               </button>
@@ -152,8 +152,8 @@ export default async function Nav() {
                       href={`/categories/${cat.handle}`}
                       className={
                         isHighlight
-                          ? "px-3 py-1 bg-ui-tag-orange-bg text-ui-tag-orange-text rounded-full font-medium"
-                          : "text-ui-fg-subtle hover:text-ui-fg-base"
+                          ? "px-3 py-1 bg-brand-magenta text-white rounded-full font-medium hover:bg-brand-magenta-600"
+                          : "text-ui-fg-subtle hover:text-brand-magenta"
                       }
                     >
                       {cat.name}

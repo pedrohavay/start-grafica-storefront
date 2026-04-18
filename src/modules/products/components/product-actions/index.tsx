@@ -221,8 +221,8 @@ export default function ProductActions({
       {/* LEFT COLUMN: Configuration */}
       <div className="small:col-start-1 small:row-start-2 flex flex-col gap-6">
         {printConfig && (
-          <div className="rounded-lg border border-ui-border-base px-5 py-4 bg-ui-bg-subtle">
-            <div className="text-xs uppercase tracking-wider text-ui-fg-muted">
+          <div className="rounded-lg border-l-4 border-brand-magenta bg-brand-magenta-50 px-5 py-4">
+            <div className="text-xs uppercase tracking-wider text-brand-magenta font-semibold">
               Seu projeto começa aqui
             </div>
             <div className="mt-1 flex items-center gap-3 text-sm text-ui-fg-subtle">
@@ -409,7 +409,7 @@ export default function ProductActions({
           {/* Total */}
           <div className="border-t border-ui-border-base pt-3 flex items-baseline justify-between">
             <span className="text-sm text-ui-fg-subtle">Total</span>
-            <span className="text-2xl font-bold text-ui-fg-base">
+            <span className="text-2xl font-bold text-brand-magenta">
               {formattedTotal}
             </span>
           </div>
@@ -428,7 +428,7 @@ export default function ProductActions({
             onClick={handleAddToCart}
             disabled={disableCTA}
             variant="primary"
-            className="w-full h-12 text-base"
+            className="w-full h-12 text-base !bg-brand-magenta hover:!bg-brand-magenta-600 !border-brand-magenta"
             isLoading={isAdding}
             data-testid="add-product-button"
           >
@@ -520,10 +520,10 @@ function OptionGroup({
             onClick={() => onChange(v)}
             disabled={disabled}
             className={clx(
-              "h-11 rounded-md border text-sm text-left px-3 transition-colors",
+              "h-11 rounded-md border-2 text-sm text-left px-3 transition-colors",
               v === current
-                ? "border-ui-fg-base bg-ui-bg-base text-ui-fg-base font-medium"
-                : "border-ui-border-base bg-ui-bg-subtle text-ui-fg-subtle hover:border-ui-border-strong"
+                ? "border-brand-magenta bg-brand-magenta-50 text-ui-fg-base font-medium"
+                : "border-ui-border-base bg-ui-bg-subtle text-ui-fg-subtle hover:border-brand-magenta/40"
             )}
           >
             {v}

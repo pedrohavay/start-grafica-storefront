@@ -57,7 +57,7 @@ export default function ProductRailCarousel({
           </h2>
           <LocalizedClientLink
             href={`/collections/${handle}`}
-            className="text-sm text-ui-fg-subtle hover:text-ui-fg-base"
+            className="text-sm text-brand-magenta hover:text-brand-magenta-600"
           >
             Ver todos
           </LocalizedClientLink>
