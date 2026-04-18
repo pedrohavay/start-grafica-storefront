@@ -1,10 +1,9 @@
 import React, { Suspense } from "react"
 
 import ImageGallery from "@modules/products/components/image-gallery"
+import LongDescription from "@modules/products/components/long-description"
 import ProductActions from "@modules/products/components/product-actions"
-import ProductTabs from "@modules/products/components/product-tabs"
 import RelatedProducts from "@modules/products/components/related-products"
-import ProductInfo from "@modules/products/templates/product-info"
 import SkeletonRelatedProducts from "@modules/skeletons/templates/skeleton-related-products"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import { notFound } from "next/navigation"
@@ -54,12 +53,11 @@ const ProductTemplate: React.FC<ProductTemplateProps> = async ({
       </div>
 
       <div
-        className="content-container grid grid-cols-1 small:grid-cols-[1.7fr_1fr] gap-8 pb-16"
+        className="content-container grid grid-cols-1 small:grid-cols-[1.55fr_1fr] gap-x-8 gap-y-10 pb-16"
         data-testid="product-container"
       >
-        <div className="flex flex-col gap-8 small:col-start-1 small:row-start-1">
+        <div className="small:col-start-1 small:row-start-1 min-w-0">
           <ImageGallery images={images} />
-          <ProductInfo product={product} />
         </div>
 
         <Suspense
@@ -78,10 +76,10 @@ const ProductTemplate: React.FC<ProductTemplateProps> = async ({
             printConfig={printConfig}
           />
         </Suspense>
-      </div>
 
-      <div className="content-container pb-16">
-        <ProductTabs product={product} />
+        <div className="small:col-start-1 small:row-start-3 min-w-0">
+          <LongDescription description={product.description} />
+        </div>
       </div>
 
       <div
